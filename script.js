@@ -80,30 +80,35 @@ const perguntas = [
 
 let atual= 0;
 let perguntaAtual;
+let historiafinal = "";
 
-function mostraPergunta(){
-    perguntaAtual= perguntas[atual];
+function mostraPergunta() {
+  if (atual >= perguntas.length){
+  mostraResultado();
+return;
+}
+    perguntaAtual = perguntas[atual];
     caixaPerguntas.textContent = perguntaAtual.enunciado;
-    mostraAlternativa();
+    caixaAlternativas.textContent = "";
+    mostraAlternativas();
 }
 
-function mostraAlternativa(){
+function mostraAlternativas() {
     for (const alternativa of perguntaAtual.alternativas){
         const botaoAlternativas = document.createElement("button");
         botaoAlternativas.textContent = alternativa.texto;
-        botaoAlternativas.addEventListener("click", () => respostaSelecionada(alternativa)) 
-        {
-            atual++;
-            mostraPergunta();
+        botaoAlternativas.addEventListener("click", () => respostaSelecionada(alternativa))
         caixaAlternativas.appendChild(botaoAlternativas);
+      }
+        
     }
-}
 
 function respostaSelecionada(opcaoSelecionada){
-  const afirmacoes= opcaoSelecionada.afirmacoes;
-  historiaFinal= afirmacoes;
+  const afirmacoes = opcaoSelecionada.afirmacoes;
+  historiaFinal = afirmacoes + " ";
   atual++;
   mostraPergunta();
 }
 
-mostraPergunta();
+
+mostrapeguntas();
