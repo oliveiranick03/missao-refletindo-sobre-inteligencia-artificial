@@ -1,8 +1,9 @@
 const caixaPrincipal = document.querySelector(".caixa-principal");
 const caixaPerguntas = document.querySelector(".caixa-perguntas");
 const caixaAlternativas = document.querySelector(".caixa-alternativas");
-const caixaResultado = document.querySelector("caixa-resultado");
-const textoResultado = document.querySelector("texto-resultado");
+const caixaResultado = document.querySelector(".caixa-resultado");
+const textoResultado = document.querySelector(".texto-resultado");
+const caixaImagem = document.querySelector(".caixa-imagem");
 
 const perguntas = [
   {
@@ -15,23 +16,25 @@ const perguntas = [
         },
         {
             texto: "Isso é maravilhoso!",
-            afirmacao: "afirmação",
+            afirmacao: "afirmação"
         }
-    ]    
-},
-{
+    ],
+    imagem: "./img/Descoberta da Nova Tecnologia.png"
+  },
+  {
     enunciado:
       "Com a descoberta desta tecnologia, chamada Inteligência Artificial (IA), uma professora de tecnologia da escola decidiu fazer uma sequência de aulas sobre esta tecnologia. No fim de uma aula ela pede que você escreva um trabalho sobre o uso de IA em sala de aula. Qual atitude você toma?",
     alternativas: [
-    {
+        {
       texto: "Utiliza uma ferramenta de busca na internet que utiliza IA para que ela ajude a encontrar informações relevantes para o trabalho e explique numa linguagem que facilite o entendimento.",
       afirmacao: "afirmação"
-    },
-    {
-     texto: "Escreve o trabalho com base nas conversas que teve com colegas, algumas pesquisas na internet e conhecimentos próprios sobre o tema.",
-     afirmacao: "afirmação"
-    }
-]
+        },
+        {
+      texto: "Escreve o trabalho com base nas conversas que teve com colegas, algumas pesquisas na internet e conhecimentos próprios sobre o tema.",
+        afirmacao: "afirmação"
+        }
+    ],
+    imagem: "./img/Usando IA para o Trabalho Escolar.png"
   },
   {
     enunciado:
@@ -45,7 +48,8 @@ const perguntas = [
       texto: "Me preocupo com as pessoas que perderão seus empregos para máquinas e defendo a importância de proteger os trabalhadores.",
       afirmacao: "afirmação"
       }
-    ]
+    ],
+    imagem: "./img/Debate sobre IA e Trabalho do Futuro.png"
   },
   {
     enunciado:
@@ -57,9 +61,10 @@ const perguntas = [
       },
       {
       texto: "Criar uma imagem utilizando um gerador de imagem de IA.",
-        afirmacao: "afirmação"
+        afirmacao:"afirmação"
       }
-      ]
+      ],
+    imagem: "./img/Reflexão sobre IA.png"
   },
   {
     enunciado:
@@ -71,37 +76,43 @@ const perguntas = [
       },
       {
       texto: "O chat pode ser uma tecnologia muito avançada, mas é preciso manter a atenção pois toda máquina erra, por isso revisar o trabalho e contribuir com as perspectivas pessoais é essencial.",
-      afirmacao: "afirmação"
+        afirmacao:"afirmação"
       }
     ],
+    imagem: "./img/Trabalho em Grupo e IA.png"
   },
 ];
 
 
-let atual= 0;
+let atual = 0;
 let perguntaAtual;
-let historiafinal = "";
+let historiaFinal = "";
 
-function mostraPergunta() {
+function mostraPergunta(){
   if (atual >= perguntas.length){
-  mostraResultado();
-return;
+    mostraResultado();
+  return
 }
     perguntaAtual = perguntas[atual];
     caixaPerguntas.textContent = perguntaAtual.enunciado;
+
+    caixaImagem.innerHTML = `<img src="${perguntaAtual.imagem}" alt="Ilustração da pergunta" class="imagem-pergunta">`;
+
     caixaAlternativas.textContent = "";
     mostraAlternativas();
 }
 
-function mostraAlternativas() {
+
+
+
+function mostraAlternativas(){
     for (const alternativa of perguntaAtual.alternativas){
         const botaoAlternativas = document.createElement("button");
         botaoAlternativas.textContent = alternativa.texto;
-        botaoAlternativas.addEventListener("click", () => respostaSelecionada(alternativa))
+        botaoAlternativas.addEventListener("click", () => respostaSelecionada(alternativa));
         caixaAlternativas.appendChild(botaoAlternativas);
-      }
-        
     }
+}
 
 function respostaSelecionada(opcaoSelecionada){
   const afirmacoes = opcaoSelecionada.afirmacoes;
@@ -110,5 +121,11 @@ function respostaSelecionada(opcaoSelecionada){
   mostraPergunta();
 }
 
+function mostraResultado(){
+  caixaPerguntas.textContent = "Em 2049...";
+  textoResultado.textContent = historiaFinal;
+  caixaAlternativas.textContent = "";
+caixaImagem.innerHTML = `<img src="./img/2049 - Futuro da IA.png" alt="O Futuro da IA em 2049" class="imagem-pergunta">`;
+}
 
-mostrapeguntas();
+mostraPergunta()
