@@ -19,7 +19,7 @@ const perguntas = [
             afirmacao: "afirmação"
         }
     ],
-    imagem: "./img/Descoberta da Nova Tecnologia.png"
+    imagem: "./img/image (1).png"
   },
   {
     enunciado:
@@ -34,7 +34,7 @@ const perguntas = [
         afirmacao: "afirmação"
         }
     ],
-    imagem: "./img/Usando IA para o Trabalho Escolar.png"
+    imagem:  "./img/image (2).png"
   },
   {
     enunciado:
@@ -49,7 +49,7 @@ const perguntas = [
       afirmacao: "afirmação"
       }
     ],
-    imagem: "./img/Debate sobre IA e Trabalho do Futuro.png"
+    imagem:  "./img/image (3).png"
   },
   {
     enunciado:
@@ -64,9 +64,9 @@ const perguntas = [
         afirmacao:"afirmação"
       }
       ],
-    imagem: "./img/Reflexão sobre IA.png"
-  },
-  {
+    imagem:  "./img/image (4).png"
+  
+    {
     enunciado:
       "Você tem um trabalho em grupo de biologia para entregar na semana seguinte, o andamento do trabalho está um pouco atrasado e uma pessoa do seu grupo decidiu fazer com ajuda de uma IA. O problema é que o trabalho está totalmente igual ao do chat. O que você faz?",
     alternativas: [
@@ -79,7 +79,7 @@ const perguntas = [
         afirmacao:"afirmação"
       }
     ],
-    imagem: "./img/Trabalho em Grupo e IA.png"
+    imagem:  "./img/image (5).png"
   },
 ];
 
